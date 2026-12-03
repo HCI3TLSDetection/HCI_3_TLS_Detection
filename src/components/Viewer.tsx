@@ -1,7 +1,6 @@
-/// <reference types="react" />
-
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as RPointerEvent } from 'react';
-import { annTitle, icons, type Annotation, type Region, type Slide } from '../../../../TLS Results Explorer/src/data';
+import { ChevronDown, Map as MapIcon, Minimize2, Move } from 'lucide-react';
+import { annTitle, icons, type Annotation, type Region, type Slide } from '../data';
 import {
   cameraTransform,
   clamp,
@@ -22,33 +21,10 @@ import {
   type Point,
   type Rect,
   type Size,
-} from '../../../../TLS Results Explorer/src/lib/geometry';
-import type { Guidance, RegionRequest, RegionView, Tool } from '../../../../TLS Results Explorer/src/types';
+} from '../lib/geometry';
+import type { Guidance, RegionRequest, RegionView, Tool } from '../types';
 
 type CamUpdate = Camera | ((c: Camera) => Camera);
-
-type IconProps = {
-  size?: number;
-  strokeWidth?: number;
-  className?: string;
-  'aria-hidden'?: boolean;
-};
-
-function ChevronDown({ size = 24, strokeWidth = 2, ...props }: IconProps) {
-  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m6 9 6 6 6-6" /></svg>;
-}
-
-function MapIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
-  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15M15 6v15" /></svg>;
-}
-
-function Minimize2({ size = 24, strokeWidth = 2, ...props }: IconProps) {
-  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /></svg>;
-}
-
-function Move({ size = 24, strokeWidth = 2, ...props }: IconProps) {
-  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m5 9-3 3 3 3M9 5l3-3 3 3m-6 14 3 3 3-3m4-10 3 3-3 3M2 12h20M12 2v20" /></svg>;
-}
 
 interface ViewerProps {
   slide: Slide;
@@ -169,7 +145,7 @@ export function Viewer(p: ViewerProps) {
       const r = el.getBoundingClientRect();
       const { view: v, slide: s } = propsRef.current;
       const factor = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015));
-      propsRef.current.onCamera((c: Camera) => zoomAround(c, v, s.world, c.zoom * factor, e.clientX - r.left, e.clientY - r.top));
+      propsRef.current.onCamera((c) => zoomAround(c, v, s.world, c.zoom * factor, e.clientX - r.left, e.clientY - r.top));
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
@@ -569,7 +545,7 @@ export function Viewer(p: ViewerProps) {
         }.`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={(e: any) => finish(e)}
+        onPointerUp={(e) => finish(e)}
         onPointerCancel={(e) => finish(e, true)}
         onDoubleClick={onDoubleClick}
         onPointerEnter={() => (hoverRef.current = true)}

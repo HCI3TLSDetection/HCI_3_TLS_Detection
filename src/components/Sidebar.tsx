@@ -1,36 +1,5 @@
-import { icons, statusText, type Slide } from '../../../../TLS Results Explorer/src/data';
-
-type IconProps = {
-  size?: number;
-  strokeWidth?: number;
-  'aria-hidden'?: boolean;
-};
-
-function PanelLeftClose({ size = 17, strokeWidth = 1.6, ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M9 4v16m10-11-3 3 3 3" />
-    </svg>
-  );
-}
-
-function PanelLeftOpen({ size = 18, strokeWidth = 1.6, ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M9 4v16m5-11 3 3-3 3" />
-    </svg>
-  );
-}
-
-function X({ size = 13, ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="m18 6-12 12M6 6l12 12" />
-    </svg>
-  );
-}
+import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { icons, statusText, type Slide } from '../data';
 
 interface SidebarProps {
   slides: Slide[];

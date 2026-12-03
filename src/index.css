@@ -22,7 +22,7 @@
   font-display: swap;
 }
 
-:root {
+@theme {
   --font-ui: 'Inter:Regular', ui-sans-serif, system-ui, sans-serif;
   --font-ui-md: 'Inter:Medium', ui-sans-serif, system-ui, sans-serif;
   --font-ui-sb: 'Inter:Semi Bold', ui-sans-serif, system-ui, sans-serif;

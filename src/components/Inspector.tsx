@@ -1,26 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { annTitle, icons, type Annotation, type Region } from '../../../../TLS Results Explorer/src/data';
-import { polygonArea, type Rect, type Size } from '../../../../TLS Results Explorer/src/lib/geometry';
-import type { InspectorTab, RegionRequest, RegionView } from '../../../../TLS Results Explorer/src/types';
-
-type IconProps = React.SVGProps<SVGSVGElement> & { size?: number; strokeWidth?: number };
-
-function PanelRightClose({ size = 24, strokeWidth = 2, ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M15 3v18M8 9l-3 3 3 3" />
-    </svg>
-  );
-}
-
-function Trash2({ size = 24, strokeWidth = 2, ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7" />
-    </svg>
-  );
-}
+import { PanelRightClose, Trash2 } from 'lucide-react';
+import { annTitle, icons, type Annotation, type Region } from '../data';
+import { polygonArea, type Rect, type Size } from '../lib/geometry';
+import type { InspectorTab, RegionRequest, RegionView } from '../types';
 
 interface InspectorProps {
   tab: InspectorTab;
