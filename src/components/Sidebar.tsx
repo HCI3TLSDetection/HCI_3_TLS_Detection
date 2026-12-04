@@ -1,4 +1,4 @@
-import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { CloudUpload, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 import { icons, statusText, type Slide } from '../data';
 
 interface SidebarProps {
@@ -12,6 +12,7 @@ interface SidebarProps {
   open: boolean;
   onToggle: () => void;
   onUnavailable: (message: string) => void;
+  onNewUpload: () => void;
 }
 
 function matches(slide: Slide, q: string) {
@@ -21,8 +22,19 @@ function matches(slide: Slide, q: string) {
 }
 
 export function Sidebar(props: SidebarProps) {
-  const { slides, selectedId, query, onQuery, onSelect, notice, onNotice, open, onToggle, onUnavailable } =
-    props;
+  const {
+    slides,
+    selectedId,
+    query,
+    onQuery,
+    onSelect,
+    notice,
+    onNotice,
+    open,
+    onToggle,
+    onUnavailable,
+    onNewUpload,
+  } = props;
   const filtered = slides.filter((s) => matches(s, query));
   const readyCount = slides.filter((s) => s.status === 'ready').length;
 
@@ -99,13 +111,11 @@ export function Sidebar(props: SidebarProps) {
       <div className="flex flex-col gap-[14px] px-[24px] pb-[22px]">
         <button
           type="button"
-          aria-disabled="true"
-          onClick={() => onUnavailable('Back to batch is outside this results-only demo.')}
-          title="Outside this results-only demo"
-          className="flex w-fit items-center gap-[8px] rounded text-left"
+          onClick={onNewUpload}
+          className="flex h-[38px] w-full items-center justify-center gap-2 rounded-[6px] border border-line-strong bg-white font-ui-sb text-[12px] font-semibold text-teal hover:bg-mint"
         >
-          <img src={icons.arrowLeft} alt="" className="size-[15px]" />
-          <span className="font-ui text-[12px] text-muted">Back to batch</span>
+          <CloudUpload size={16} aria-hidden />
+          New upload
         </button>
         <div className="flex flex-col gap-[3px] leading-[1.5]">
           <p className="font-ui-sb text-[16px] font-semibold text-ink">Lung TLS · Pilot A</p>

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PanelRightOpen } from 'lucide-react';
+import { CloudUpload, PanelRightOpen } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { Viewer } from './components/Viewer';
 import { Inspector } from './components/Inspector';
+import { UploadPage } from './components/UploadPage';
 import { annTitle, icons, pad2, slides, type Annotation, type Region, type Slide } from './data';
 import {
   centerOnRect,
@@ -44,6 +45,7 @@ export default function App() {
   const [toast, setToast] = useState<{ id: number; msg: string } | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 1280);
   const [inspectorOpen, setInspectorOpen] = useState(() => window.innerWidth >= 1040);
+  const [uploadOpen, setUploadOpen] = useState(false);
   const tokenRef = useRef(0);
   const toastTimer = useRef<number | undefined>(undefined);
   // Per-slide counters so manual ids stay unique after deletions.
@@ -298,6 +300,8 @@ export default function App() {
   const regionMode = tool === 'region' || !!selection || !!request;
   const loadedLetters = loaded.map((r) => r.letter);
 
+  if (uploadOpen) return <UploadPage onBack={() => setUploadOpen(false)} />;
+
   return (
     <div className="flex h-dvh overflow-hidden bg-page text-ink">
       <Sidebar
@@ -311,6 +315,7 @@ export default function App() {
         open={sidebarOpen}
         onToggle={() => setSidebarOpen((v) => !v)}
         onUnavailable={notify}
+        onNewUpload={() => setUploadOpen(true)}
       />
 
       <main className="flex h-dvh min-w-0 flex-1 flex-col">
@@ -321,6 +326,14 @@ export default function App() {
             <p className="truncate font-ui text-[12px] leading-[1.5] text-muted">/ Lung TLS · Pilot A</p>
           </div>
           <div className="flex shrink-0 items-center gap-[16px]">
+            <button
+              type="button"
+              onClick={() => setUploadOpen(true)}
+              className="flex h-[34px] items-center gap-2 rounded-[6px] border border-line-strong bg-white px-3 font-ui-sb text-[11px] font-semibold whitespace-nowrap text-teal hover:bg-mint"
+            >
+              <CloudUpload size={15} aria-hidden />
+              New upload
+            </button>
             <p className="font-ui text-[11px] leading-[1.5] whitespace-nowrap text-muted">For research use only</p>
             <div className="h-[16px] w-px bg-line" />
             <button
